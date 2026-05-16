@@ -117,7 +117,7 @@ export default function AIAssistant({ articleContext }) {
                 {messages.length === 0 && (
                     <div className="text-center text-gray-500 dark:text-gray-400 mt-8">
                         <p className="text-sm">Ask me anything about this article!</p>
-                        <p className="text-xs mt-2">Try: "Rewrite the title" or "Improve this content"</p>
+                        <p className="text-xs mt-2">Try: &quot;Rewrite the title&quot; or &quot;Improve this content&quot;</p>
                     </div>
                 )}
 

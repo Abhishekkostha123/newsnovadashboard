@@ -46,12 +46,6 @@ export default function ReviewPage({ params }) {
     published: false,
   });
 
-  useEffect(() => {
-    fetchPost();
-    fetchCategories();
-
-  }, [id]);
-
   async function fetchCategories() {
     try {
       const res = await fetch("/api/categories");
@@ -91,6 +85,14 @@ export default function ReviewPage({ params }) {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchPost();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchCategories();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   function handleChange(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -223,7 +225,7 @@ export default function ReviewPage({ params }) {
       </div>
     );
   }
-
+  console.log(form.content);
   return (
     <>
       {/* Main content with right padding for sidebar */}

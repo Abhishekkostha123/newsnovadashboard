@@ -7,10 +7,6 @@ export default function PublishedPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchPublished();
-  }, []);
-
   async function fetchPublished() {
     try {
       const res = await fetch("/api/posts?published=true");
@@ -24,6 +20,11 @@ export default function PublishedPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchPublished();
+  }, []);
 
   async function handleUnpublish(id) {
     try {

@@ -7,10 +7,6 @@ export default function PendingPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchPending();
-  }, []);
-
   async function fetchPending() {
     try {
       const res = await fetch("/api/posts?published=false");
@@ -24,6 +20,11 @@ export default function PendingPage() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchPending();
+  }, []);
 
   async function handleDelete(id) {
     if (!confirm("Are you sure you want to delete this article?")) return;

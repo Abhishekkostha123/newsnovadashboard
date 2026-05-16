@@ -7,16 +7,28 @@ export default function DashboardHome() {
   const [stats, setStats] = useState({ total: 0, published: 0, pending: 0 });
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
   async function fetchStats() {
     try {
       const res = await fetch("/api/posts/stats");
-      const data = await res.json();
-      if (data.success) {
-        setStats(data.stats);
+      const text = await res.text();
+
+      if (!res.ok) {
+        console.error("Stats API failed with status:", res.status, text);
+        return;
+      }
+
+      if (!text) {
+        console.error("Stats API returned empty response");
+        return;
+      }
+
+      try {
+        const data = JSON.parse(text);
+        if (data.success) {
+          setStats(data.stats);
+        }
+      } catch (parseErr) {
+        console.error("Failed to parse stats JSON:", text);
       }
     } catch (err) {
       console.error("Failed to fetch stats:", err);
@@ -24,6 +36,11 @@ export default function DashboardHome() {
       setLoading(false);
     }
   }
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchStats();
+  }, []);
 
   const cards = [
     {
