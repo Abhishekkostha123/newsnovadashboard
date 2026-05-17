@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
 export default function FetchNewsPage() {
   const [articles, setArticles] = useState([]);
@@ -143,12 +144,15 @@ export default function FetchNewsPage() {
             style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
           >
             {article.image && (
-              <img
-                src={article.image}
-                alt={article.title}
-                className="w-full h-40 object-cover rounded-xl mb-4"
-                onError={(e) => (e.target.style.display = "none")}
-              />
+              <div className="relative w-full h-40 mb-4 rounded-xl overflow-hidden">
+                <Image
+                  src={article.image}
+                  alt={article.title}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
             )}
             <h3 className="font-semibold text-base mb-2 line-clamp-2" style={{ color: "var(--text-primary)" }}>
               {article.title}

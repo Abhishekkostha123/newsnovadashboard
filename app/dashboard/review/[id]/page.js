@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import slugify from "slugify";
 import "react-quill-new/dist/quill.snow.css";
 import AIAssistant from "@/components/AIAssistant"; // <-- Import AI sidebar
+import Image from "next/image";
 
 const ReactQuill = dynamic(() => import("react-quill-new"), { ssr: false });
 
@@ -89,7 +90,6 @@ export default function ReviewPage({ params }) {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchPost();
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchCategories();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
@@ -349,12 +349,15 @@ export default function ReviewPage({ params }) {
                   Cover Image
                 </label>
                 {form.coverImage && (
-                  <img
-                    src={form.coverImage}
-                    alt="Cover"
-                    className="w-full h-40 object-cover rounded-xl mb-3"
-                    onError={(e) => (e.target.style.display = "none")}
-                  />
+                  <div className="relative w-full h-40 mb-3 rounded-xl overflow-hidden">
+                    <Image
+                      src={form.coverImage}
+                      alt="Cover"
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                    />
+                  </div>
                 )}
                 <input
                   type="text"

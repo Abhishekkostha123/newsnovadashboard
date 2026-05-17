@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function PendingPage() {
   const [posts, setPosts] = useState([]);
@@ -69,12 +70,15 @@ export default function PendingPage() {
               style={{ background: "var(--bg-card)", borderColor: "var(--border)" }}
             >
               {post.coverImage && (
-                <img
-                  src={post.coverImage}
-                  alt={post.title}
-                  className="w-full h-40 object-cover"
-                  onError={(e) => (e.target.style.display = "none")}
-                />
+                <div className="relative w-full h-40">
+                  <Image
+                    src={post.coverImage}
+                    alt={post.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  />
+                </div>
               )}
               <div className="p-5">
                 <h3
