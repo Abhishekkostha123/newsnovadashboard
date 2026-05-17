@@ -8,6 +8,8 @@ import Post from "@/models/Post";
  */
 export async function GET() {
   try {
+    console.log("MONGODB_URI exists:", !!process.env.MONGODB_URI);
+
     await connectDB();
 
     const [total, published, pending] = await Promise.all([
