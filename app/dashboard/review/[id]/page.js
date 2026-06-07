@@ -26,6 +26,7 @@ export default function ReviewPage({ params }) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [rescraping, setRescraping] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [message, setMessage] = useState("");
   const [categories, setCategories] = useState([]);
   const [categoryMode, setCategoryMode] = useState("Category"); // "dropdown" | "new"
@@ -170,18 +171,39 @@ export default function ReviewPage({ params }) {
       slug: slugify(value, { lower: true, strict: true }),
     }));
   }
-  function handleImageUpload(e) {
+  async function handleImageUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      setForm((prev) => ({
-        ...prev,
-        coverImage: reader.result,
-        imageType: "upload",
-      }));
-    };
-    reader.readAsDataURL(file);
+    
+    setUploadingImage(true);
+    setMessage("⏳ Uploading image...");
+    
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
+      
+      const data = await res.json();
+      if (data.success) {
+        setForm((prev) => ({
+          ...prev,
+          coverImage: data.url,
+          imageType: "upload",
+        }));
+        setMessage("✅ Image uploaded successfully!");
+      } else {
+        setMessage("❌ Upload failed: " + data.error);
+      }
+    } catch (err) {
+      setMessage("❌ Upload error: " + err.message);
+    } finally {
+      setUploadingImage(false);
+      e.target.value = null; // reset input
+    }
   }
 
   async function handleRescrape() {
@@ -372,11 +394,11 @@ export default function ReviewPage({ params }) {
                   }}
                 />
                 <label
-                  className="block w-full text-center px-4 py-2 rounded-lg border text-xs font-medium cursor-pointer transition-all hover:scale-[1.02]"
+                  className={`block w-full text-center px-4 py-2 rounded-lg border text-xs font-medium cursor-pointer transition-all ${uploadingImage ? 'opacity-50' : 'hover:scale-[1.02]'}`}
                   style={{ borderColor: "var(--border)", color: "var(--text-secondary)", background: "var(--bg-secondary)" }}
                 >
-                  Upload Image
-                  <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                  {uploadingImage ? "Uploading..." : "Upload Image"}
+                  <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploadingImage} />
                 </label>
                 <p className="text-xs mt-2" style={{ color: "var(--text-secondary)" }}>
                   Type: <span className="font-medium" style={{ color: "var(--accent-light)" }}>{form.imageType}</span>
